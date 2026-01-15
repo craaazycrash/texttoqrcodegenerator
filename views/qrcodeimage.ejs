@@ -3,10 +3,729 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Your QR Code - Ready!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #00172d 0%, #003251 20%, #004d73 40%, #006994 60%, #0088b5 80%, #00a0d1 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 200%;
+            top: -50%;
+            left: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0px,
+                    rgba(255, 255, 255, 0.03) 2px,
+                    rgba(255, 255, 255, 0) 4px,
+                    rgba(255, 255, 255, 0.02) 6px,
+                    rgba(255, 255, 255, 0) 8px
+                );
+            animation: waterWaves 25s linear infinite;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                radial-gradient(ellipse 800px 400px at 20% 10%, rgba(100, 200, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(ellipse 600px 300px at 80% 30%, rgba(80, 180, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(ellipse 500px 250px at 50% 50%, rgba(120, 220, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse 400px 200px at 30% 70%, rgba(90, 190, 255, 0.08) 0%, transparent 40%);
+            animation: lightRays 30s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes waterWaves {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(8px) translateX(20px); }
+        }
+
+        @keyframes lightRays {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: translate(30px, 20px) rotate(2deg);
+                opacity: 0.8;
+            }
+        }
+
+        .ocean-creatures {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .creature {
+            position: absolute;
+            opacity: 0.6;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .fish {
+            animation: swimFish 35s infinite linear;
+        }
+
+        .fish:nth-child(1) {
+            left: -10%;
+            top: 25%;
+            font-size: 40px;
+            animation-duration: 30s;
+        }
+
+        .fish:nth-child(2) {
+            animation-delay: 5s;
+            top: 45%;
+            font-size: 35px;
+            animation-duration: 40s;
+        }
+
+        .fish:nth-child(3) {
+            animation-delay: 12s;
+            top: 65%;
+            font-size: 30px;
+            animation-duration: 35s;
+        }
+
+        .fish:nth-child(4) {
+            animation-delay: 18s;
+            top: 15%;
+            font-size: 28px;
+            animation-duration: 45s;
+        }
+
+        .seahorse {
+            animation: floatSeahorse 25s infinite ease-in-out;
+            font-size: 35px;
+        }
+
+        .seahorse:nth-child(5) {
+            left: 15%;
+            top: 30%;
+            animation-delay: 2s;
+        }
+
+        .seahorse:nth-child(6) {
+            left: 75%;
+            top: 55%;
+            animation-delay: 8s;
+        }
+
+        .turtle {
+            animation: swimTurtle 50s infinite linear;
+            font-size: 50px;
+            opacity: 0.5;
+        }
+
+        .jellyfish {
+            animation: floatJellyfish 20s infinite ease-in-out;
+            font-size: 40px;
+            opacity: 0.5;
+        }
+
+        .jellyfish:nth-child(8) {
+            left: 30%;
+            animation-delay: 6s;
+        }
+
+        .jellyfish:nth-child(9) {
+            left: 65%;
+            animation-delay: 3s;
+        }
+
+        .crab {
+            animation: walkCrab 40s infinite linear;
+            font-size: 30px;
+            bottom: 5%;
+        }
+
+        .octopus {
+            animation: floatOctopus 28s infinite ease-in-out;
+            font-size: 45px;
+            opacity: 0.4;
+        }
+
+        @keyframes swimFish {
+            0% {
+                left: -10%;
+                transform: scaleX(1) translateY(0);
+            }
+            15% {
+                transform: scaleX(1) translateY(-15px);
+            }
+            30% {
+                transform: scaleX(1) translateY(0);
+            }
+            45% {
+                transform: scaleX(1) translateY(15px);
+            }
+            60% {
+                transform: scaleX(1) translateY(-10px);
+            }
+            75% {
+                transform: scaleX(1) translateY(5px);
+            }
+            100% {
+                left: 110%;
+                transform: scaleX(1) translateY(0);
+            }
+        }
+
+        @keyframes floatSeahorse {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            25% {
+                transform: translateY(-25px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(-2deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+
+        @keyframes swimTurtle {
+            0% {
+                left: 110%;
+                top: 60%;
+                transform: scaleX(-1) rotate(0deg);
+            }
+            100% {
+                left: -10%;
+                top: 60%;
+                transform: scaleX(-1) rotate(-5deg);
+            }
+        }
+
+        @keyframes floatJellyfish {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(50px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes walkCrab {
+            0% {
+                left: -5%;
+                transform: scaleX(1);
+            }
+            100% {
+                left: 105%;
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes floatOctopus {
+            0%, 100% {
+                left: 5%;
+                top: 70%;
+                transform: rotate(0deg);
+            }
+            50% {
+                left: 10%;
+                top: 65%;
+                transform: rotate(5deg);
+            }
+        }
+
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(200, 230, 255, 0.4), rgba(150, 200, 255, 0.1));
+            border-radius: 50%;
+            animation: riseBubble 20s infinite ease-in;
+            box-shadow: 
+                inset -2px -2px 8px rgba(255, 255, 255, 0.6),
+                inset 2px 2px 8px rgba(0, 100, 200, 0.3),
+                0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .bubble:nth-child(1) { left: 8%; width: 12px; height: 12px; animation-delay: 0s; animation-duration: 18s; }
+        .bubble:nth-child(2) { left: 15%; width: 18px; height: 18px; animation-delay: 3s; animation-duration: 22s; }
+        .bubble:nth-child(3) { left: 28%; width: 10px; height: 10px; animation-delay: 6s; animation-duration: 16s; }
+        .bubble:nth-child(4) { left: 42%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 20s; }
+        .bubble:nth-child(5) { left: 55%; width: 13px; height: 13px; animation-delay: 5s; animation-duration: 19s; }
+        .bubble:nth-child(6) { left: 68%; width: 16px; height: 16px; animation-delay: 8s; animation-duration: 21s; }
+        .bubble:nth-child(7) { left: 78%; width: 11px; height: 11px; animation-delay: 4s; animation-duration: 17s; }
+        .bubble:nth-child(8) { left: 88%; width: 14px; height: 14px; animation-delay: 7s; animation-duration: 23s; }
+        .bubble:nth-child(9) { left: 35%; width: 9px; height: 9px; animation-delay: 9s; animation-duration: 15s; }
+        .bubble:nth-child(10) { left: 62%; width: 17px; height: 17px; animation-delay: 1s; animation-duration: 24s; }
+
+        @keyframes riseBubble {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) scale(1);
+            }
+            5% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateX(30px) scale(1.1);
+            }
+            95% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+                transform: translateX(-20px) scale(0.8);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 15px 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 80px rgba(100, 200, 255, 0.1);
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0.05) 0%, rgba(0, 150, 255, 0.02) 100%);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .container:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(100, 200, 255, 0.3);
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 100px rgba(100, 200, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .container:hover::before {
+            opacity: 1;
+        }
+
+        .success-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-badge i {
+            font-size: 20px;
+            animation: checkPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes checkPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .left-section {
+            flex: 1;
+        }
+
+        h1 {
+            color: white;
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0, 136, 204, 0.8);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+       
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-container {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        .qr-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0, 136, 204, 0.5);
+        }
+
+        .qr-image-wrapper {
+            display: inline-block;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .qr-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(45deg, #0088cc, #48dbfb, #00a8e8, #0088cc);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .qr-container img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .qr-label {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 18px 32px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0088cc 0%, #005580 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 136, 204, 0.6);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 136, 204, 0.8);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
+            transform: translateY(-3px);
+        }
+
+        .btn-back {
+            width: 100%;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.1) 100%);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .left-section, .right-section {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-container img {
+                max-width: 250px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>generated view</h1>
-    <img src="<%- imageurl %>" alt="">
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="ocean-creatures">
+        <div class="creature fish">🐠</div>
+        <div class="creature fish">🐟</div>
+        <div class="creature fish">🐡</div>
+        <div class="creature fish">🦈</div>
+        <div class="creature seahorse">🦀</div>
+        <div class="creature seahorse">🦞</div>
+        <div class="creature turtle">🐢</div>
+        <div class="creature jellyfish">🪼</div>
+        <div class="creature jellyfish">🪼</div>
+        <div class="creature crab">🦀</div>
+        <div class="creature octopus">🐙</div>
+    </div>
+
+    <div class="container">
+        <div class="success-badge">
+            <i class="fas fa-check-circle"></i>
+            QR Code Generated Successfully
+        </div>
+
+        <div class="content-wrapper">
+            <div class="left-section">
+                <h1>Your QR Code is Ready!</h1>
+                <p class="subtitle">Your QR code has been generated successfully. Scan it with any smartphone camera or QR code reader app to access your content instantly.</p>
+
+                <button class="btn btn-back" onclick="window.location.href='/'">
+                    <i class="fas fa-arrow-left"></i>
+                    Create Another QR Code
+                </button>
+            </div>
+
+            <div class="right-section">
+                <div class="qr-container">
+                    <div class="qr-image-wrapper">
+                        <img src="<%- imageurl %>" alt="Generated QR Code" id="qrImage">
+                    </div>
+                    <div class="qr-label">Scan with your camera</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="downloadQR()">
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareQR()">
+                        <i class="fas fa-share-alt"></i>
+                        Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadQR() {
+            const img = document.getElementById('qrImage');
+            const link = document.createElement('a');
+            link.href = img.src;
+            link.download = 'qrcode.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function shareQR() {
+            const img = document.getElementById('qrImage');
+            
+            if (navigator.share) {
+                try {
+                    const response = await fetch(img.src);
+                    const blob = await response.blob();
+                    const file = new File([blob], 'qrcode.png', { type: 'image/png' });
+                    
+                    await navigator.share({
+                        title: 'My QR Code',
+                        text: 'Check out this QR code!',
+                        files: [file]
+                    });
+                } catch (error) {
+                    fallbackShare();
+                }
+            } else {
+                fallbackShare();
+            }
+        }
+
+        function fallbackShare() {
+            const dummy = document.createElement('input');
+            const url = window.location.href;
+            document.body.appendChild(dummy);
+            dummy.value = url;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            
+            alert('Link copied to clipboard!');
+        }
+    </script>
 </body>
 </html>
